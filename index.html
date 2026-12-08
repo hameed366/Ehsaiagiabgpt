@@ -101,7 +101,7 @@ const DEFG=()=>({grades:[['g1','السادس',9],['g2','السابع',8],['g3','
 let db=1,ready=false,isAdmin=false,canW=true,online=-1,sig='',CFG=null,STU={},ABS={},unsubA=null,T='entry',G=null,K=null,D=td(),pend='',msg='',IMP=null,IS='all',dirty=0,conf={},SEL=new Set(),SM=0,LK=null;
 
 /* ===== طبقة التخزين: Google Sheets (عبر Apps Script) أو وضع محلي ===== */
-const APP_V='2.5.3 • 2026-12-01';
+const APP_V='2.5.4 • 2026-12-08';
 let NEWV='';
 const DEF_URL='',DEF_TOKEN='';/* يمكنك وضع رابط التطبيق والرمز هنا ليعمل الملف مباشرة لكل المعلمين */
 const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -121,7 +121,7 @@ function doPrint(){if(isNative()){const html='<!DOCTYPE html><html dir="rtl" lan
 let INST=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;try{R()}catch(x){}});
 function verTag(){return (NEWV?'<div class="msg" style="margin-top:10px">يتوفر إصدار أحدث ('+esc(NEWV)+') <a href="#" onclick="forceUpdate();return false">حدّث الآن</a></div>':'')+'<div class="mu" style="margin-top:10px;text-align:center">الإصدار '+APP_V+(isNative()?'':' • <a href="#" onclick="forceUpdate();return false">🔄 تحديث التطبيق</a>')+'</div>'}
 async function checkVer(){if(isNative()||!/^https?:$/.test(location.protocol))return;try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}),t=await r.text(),m=/const APP_V='([^']+)'/.exec(t);if(m&&m[1]!==APP_V){let first=true;try{const k='abs_rl_'+m[1];first=!sessionStorage.getItem(k);sessionStorage.setItem(k,'1')}catch(e){}if(first){forceUpdate()}else{NEWV=m[1];dr()}}}catch(e){}}
-async function forceUpdate(){try{if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now()+location.hash)}
+async function forceUpdate(){try{if('serviceWorker' in navigator){const scope=new URL('./',location.href).href,rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.filter(r=>r.scope===scope).map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith('ehsa-')).map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now()+location.hash)}
 function instCard(){if(isStandalone())return'';if(INST)return'<div class="card"><b>📲 تثبيت التطبيق</b><div class="mu" style="margin:6px 0">ثبّت الأداة على شاشتك الرئيسية لتفتح كتطبيق.</div><div class="bar"><button class="p" onclick="doInstall()">تثبيت</button></div></div>';if(/iphone|ipad|ipod/i.test(navigator.userAgent))return'<div class="card"><b>📲 تثبيت على الآيفون</b><div class="mu" style="margin-top:6px">في Safari اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</div></div>';return''}
 async function doInstall(){if(!INST)return;INST.prompt();try{await INST.userChoice}catch(e){}INST=null;R()}
 async function migrate(){if(!isAdmin)return;const j=await load();if(j.config||Object.keys(j.students||{}).length)return;const o=loc();if(!o.config&&!Object.keys(o.students||{}).length)return;if(o.config)await api({action:'set',key:'config',value:o.config});for(const k in o.students||{})await api({action:'set',key:'students_'+k,value:{list:o.students[k]}});msg+=' — تم نقل بيانات هذا الجهاز إلى الجدول'}

@@ -1,6 +1,6 @@
 {
   "name": "ehsaiagiab",
-  "version": "2.5.3",
+  "version": "2.5.4",
   "private": true,
   "dependencies": {
     "@capacitor/core": "^7.0.0",
@@ -9,5 +9,8 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^7.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/pwa.test.cjs"
   }
 }
