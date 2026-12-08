@@ -8,11 +8,26 @@ permissions:
   contents: read
 jobs:
   pwa:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test tools
+        run: |
+          pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium webkit
+      - name: Responsive browser smoke tests
+        run: python tests/design_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: design-screenshots
+          path: tests/out/
+          if-no-files-found: ignore

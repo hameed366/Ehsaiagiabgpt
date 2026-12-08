@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1f6feb">
+<meta name="theme-color" content="#573BC3">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -85,10 +85,78 @@ td.names{white-space:normal;text-align:start;min-width:190px}
 .st.sl{border-color:var(--pr);background:var(--sel)}.ck{font-size:18px;color:var(--pr)}
 .row input.cb{flex:none;width:20px;height:20px;margin-top:8px}
 .qg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}.qc{border:1px solid var(--bd);border-radius:12px;padding:8px;text-align:center;background:#fff;color:#000}.qc svg{width:100%;height:auto;display:block}.qc b{display:block;margin-top:4px}
-</style></head><body><div class="w">
+
+/* Hameed Math: Attendance Desk — semantic tokens and compact administrative layout. */
+:root{
+ --hm-violet-950:#29204D;--hm-violet-700:#573BC3;--hm-violet-500:#8066D9;
+ --hm-violet-800:#492AA5;--hm-violet-600:#6545CF;--hm-violet-100:#EAE3FF;
+ --hm-ink-900:#20242B;--hm-ink-600:#4E5562;--hm-white:#FFFFFF;
+ --hm-green-700:#2F6B3A;--hm-red-700:#A3312A;
+ --hm-surface:#F7F5FC;--hm-border:#D8D0E8;--hm-selected:#EEE8FF;
+ --hm-dark-surface:#29204D;--hm-dark-card:#30264D;--hm-dark-text:#F5F0FC;
+ --hm-dark-muted:#D8CBEA;--hm-dark-border:#66587D;--hm-dark-focus:#D4BFFF;
+ --hm-dark-green:#9AD8AE;--hm-dark-red:#F2A9A4;--hm-dark-selected:#453467;
+ --hm-pink-accent:#FF82C0;--hm-brand-gradient:linear-gradient(120deg,#42238D,#652FA8 70%,#8F326E);
+ --hm-primary:var(--hm-violet-700);--hm-focus:var(--hm-violet-600);
+ --bg:var(--hm-surface);--card:var(--hm-white);--tx:var(--hm-ink-900);
+ --mu:var(--hm-ink-600);--bd:var(--hm-border);--pr:var(--hm-violet-800);
+ --ok:var(--hm-green-700);--ab:var(--hm-red-700);--sel:var(--hm-selected);
+ color-scheme:light;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:var(--hm-dark-surface);--card:var(--hm-dark-card);--tx:var(--hm-dark-text);
+ --mu:var(--hm-dark-muted);--bd:var(--hm-dark-border);--pr:var(--hm-dark-focus);
+ --ok:var(--hm-dark-green);--ab:var(--hm-dark-red);--sel:var(--hm-dark-selected);
+ --hm-primary:var(--hm-violet-800);--hm-focus:var(--hm-dark-focus);color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+ --bg:var(--hm-dark-surface);--card:var(--hm-dark-card);--tx:var(--hm-dark-text);
+ --mu:var(--hm-dark-muted);--bd:var(--hm-dark-border);--pr:var(--hm-dark-focus);
+ --ok:var(--hm-dark-green);--ab:var(--hm-dark-red);--sel:var(--hm-dark-selected);
+ --hm-primary:var(--hm-violet-800);--hm-focus:var(--hm-dark-focus);color-scheme:dark;
+}
+@media screen{
+ body{font-family:"IBM Plex Sans Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.55}
+ body::before{display:none}
+ .w{max-width:1180px;padding:12px max(12px,env(safe-area-inset-right,0px)) 24px max(12px,env(safe-area-inset-left,0px))}
+ .hd{background:var(--hm-brand-gradient);color:var(--hm-white);border:0;border-radius:12px;box-shadow:none;padding:20px 16px;margin-bottom:12px;border-inline-start:5px solid var(--hm-pink-accent)}
+ .hd>div{min-width:0;overflow-wrap:anywhere}.hd h1{font-size:clamp(1.2rem,3vw,1.75rem);line-height:1.4;background:none;color:inherit;animation:none}
+ .hd .mu{color:var(--hm-dark-muted);font-size:.875rem}.hd img{flex:none;box-shadow:none}
+ .tabs{display:flex;flex-wrap:wrap;gap:8px;padding:8px;border-radius:12px;top:env(safe-area-inset-top,0px);box-shadow:none}
+ .tabs button{flex:1 1 92px;min-width:44px;white-space:normal;border:1px solid transparent}
+ button,input,select,textarea{font-family:inherit;max-inline-size:100%;min-block-size:44px}
+ button{min-inline-size:44px;border-radius:8px;padding:9px 12px;transition:background-color .12s,border-color .12s;overflow-wrap:anywhere}
+ button::after{display:none}button:hover,button.d:hover{transform:none;box-shadow:none;border-color:var(--pr)}
+ button:active{transform:none}button.on,button.p,.tabs button.on{background:var(--hm-primary);color:var(--hm-white);animation:none;box-shadow:none;border-color:transparent}
+ :is(button,input,select,textarea,a):focus-visible{outline:3px solid var(--hm-focus);outline-offset:2px}
+ button:disabled{opacity:.55}
+ .card{border-radius:12px;padding:16px;margin-block-end:12px;box-shadow:none;min-width:0;overflow-wrap:anywhere}
+ .bar,.seg,.row{gap:8px}.bar>*{min-width:0}.bar input[type=date]{flex:1 1 145px;min-width:0}
+ .row{flex-wrap:wrap}.row input:not(.cb),.row textarea,.row select{flex:1 1 120px;min-width:0}
+ input,textarea,select{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;font-size:16px;padding:8px}
+ .row input.cb{min-block-size:24px;min-inline-size:24px;flex:none}
+ .seg button{min-width:64px}.chips{grid-template-columns:repeat(auto-fill,minmax(min(100%,96px),1fr));gap:8px}
+ .chip{min-height:62px}.chip.sel{animation:none;outline:2px solid var(--pr);outline-offset:-2px}
+ .st{min-height:56px;border-radius:8px;gap:8px;padding:12px;font-size:1rem;white-space:normal}
+ .st i,.st .ck,.st .m,.st .present,.st .pending{flex-shrink:0}
+ .st span.present{color:var(--ok)}.st.a{border-inline-start:4px solid var(--ab)}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .cards div{min-width:0;text-align:start;border-radius:8px;padding:14px;border-block-start:3px solid var(--pr)}
+ .cards div:nth-child(2){border-block-start-color:var(--ok)}.cards div:nth-child(3){border-block-start-color:var(--ab)}
+ .cards div:last-child{grid-column:1/-1}
+ .cards b{font-size:clamp(1.4rem,4vw,2rem);font-variant-numeric:tabular-nums}
+ .cards small{font-size:.875rem;white-space:normal}
+ .msg{border-inline-start:3px solid var(--pr);padding:12px;overflow-wrap:anywhere}
+ .sc{max-width:100%;overscroll-behavior-inline:contain}
+ .pb i{background:var(--ab)}.qg{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+ @media(min-width:768px){.w{padding:24px}.cards{grid-template-columns:repeat(5,minmax(0,1fr))}.cards div:last-child{grid-column:auto}}
+ @media(max-width:389px){.card{padding:12px}.tabs button{flex-basis:calc(50% - 8px)}.st{gap:6px;padding:9px}.st i{min-width:18px}}
+}
+
+</style></head><body data-hm-personality="attendance-desk" data-hm-domain="admin"><div class="w">
 <div class="hd"><img id="lg" alt="" hidden><div><h1 id="ttl">📋 إحصائية الغياب اليومي</h1><div class="mu" id="sub"></div></div></div>
-<div class="tabs"><button id="t-entry" onclick="T='entry';R()">رصد الغياب</button><button id="t-rep" onclick="T='rep';R()">إحصائية اليوم</button><button id="t-man" onclick="T='man';R()" style="display:none">الإعدادات</button><button id="t-conn" onclick="T='conn';R()">الربط</button><button id="t-out" onclick="logout()">خروج</button></div>
-<div id="app"><div class="msg">جارٍ التحميل…</div></div></div>
+<nav class="tabs" aria-label="أقسام التطبيق"><button id="t-entry" onclick="T='entry';R()">رصد الغياب</button><button id="t-rep" onclick="T='rep';R()">إحصائية اليوم</button><button id="t-man" onclick="T='man';R()" style="display:none">الإعدادات</button><button id="t-conn" onclick="T='conn';R()">الربط</button><button id="t-out" onclick="logout()">خروج</button></nav>
+<main id="app"><div class="msg" role="status">جارٍ التحميل…</div></main></div>
 <div id="pr"></div>
 <!-- المكتبات: النسخة المحلية في مجلد libs أولًا، وإن لم توجد تُحمَّل من الإنترنت -->
 <script src="libs/xlsx.full.min.js"></script>
@@ -101,7 +169,7 @@ const DEFG=()=>({grades:[['g1','السادس',9],['g2','السابع',8],['g3','
 let db=1,ready=false,isAdmin=false,canW=true,online=-1,sig='',CFG=null,STU={},ABS={},unsubA=null,T='entry',G=null,K=null,D=td(),pend='',msg='',IMP=null,IS='all',dirty=0,conf={},SEL=new Set(),SM=0,LK=null;
 
 /* ===== طبقة التخزين: Google Sheets (عبر Apps Script) أو وضع محلي ===== */
-const APP_V='2.5.4 • 2026-12-08';
+const APP_V='2.6.0 • 2026-12-08';
 let NEWV='';
 const DEF_URL='',DEF_TOKEN='';/* يمكنك وضع رابط التطبيق والرمز هنا ليعمل الملف مباشرة لكل المعلمين */
 const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -380,7 +448,7 @@ if(T=='man'&&!isAdmin)T='entry';if(T=='rep'&&!canStat())T='entry';if(T=='conn'&&
 const C0=cfg(),lgo=document.getElementById('lg');document.getElementById('ttl').textContent=C0.school||'📋 إحصائية الغياب اليومي';document.getElementById('sub').textContent=C0.school?'إحصائية الغياب اليومي'+(C0.principal?' — مدير المدرسة: '+C0.principal:''):'';if(C0.logo){lgo.src=C0.logo;lgo.hidden=false}else lgo.hidden=true;
 const body=T=='entry'?vEntry():T=='rep'?vRep():T=='conn'?vConn():vMan();
 if(msg){LMS=msg;LMT=Date.now();toast(msg)}const shown=msg||(Date.now()-LMT<6000?LMS:'');a.innerHTML=(shown?`<div class="msg">${shown}</div>`:'')+body;msg='';
-['entry','rep','man','conn'].forEach(x=>{const b=document.getElementById('t-'+x);b.className=x==T?'on':'';b.style.display=(x=='man'||x=='conn')?(isAdmin?'':'none'):(x=='rep'?(canStat()?'':'none'):'')});
+['entry','rep','man','conn'].forEach(x=>{const b=document.getElementById('t-'+x);b.className=x==T?'on':'';if(x==T)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');b.style.display=(x=='man'||x=='conn')?(isAdmin?'':'none'):(x=='rep'?(canStat()?'':'none'):'')});
 if(T=='rep'){const s=stats();if(s.cc>0&&s.rc==s.cc&&!conf[D]){conf[D]=1;burst(innerWidth/2,innerHeight/3,['🎉','✨','🎊','⭐','💜'],26,170)}}}
 init();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!isNative()){const had=!!navigator.serviceWorker.controller;addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=1;location.reload()}})})}
