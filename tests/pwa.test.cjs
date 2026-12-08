@@ -21,7 +21,7 @@ test('root manifest and icons exist and match the HTML links', () => {
 test('worker installs only existing shell files, preserves other app caches, and handles offline shell',async()=>{
   const handlers={}, deleted=[], cached=[];
   const cache={addAll:async files=>{for(const name of files){assert.ok(fs.existsSync(path.join(root,name)));cached.push(name);}},match:async key=>key===scope+'index.html'?'offline index':undefined};
-  const caches={open:async()=>cache,keys:async()=>['ehsa-253','ehsa-254','hms-1.7.0'],delete:async k=>deleted.push(k)};
+  const caches={open:async()=>cache,keys:async()=>['ehsa-253','ehsa-260','hms-1.7.0'],delete:async k=>deleted.push(k)};
   const self={registration:{scope},location:new URL(scope),addEventListener:(n,f)=>handlers[n]=f,skipWaiting:async()=>{},clients:{claim:async()=>{}}};
   vm.runInNewContext(read('sw.js'),{self,caches,URL,fetch:async()=>{throw Error('offline')},Response:{error:()=>null}});
   let pending;handlers.install({waitUntil:p=>pending=p});await pending;
@@ -37,9 +37,9 @@ test('manual refresh preserves other apps registrations and caches',async()=>{
   const unregister=[],deleted=[];let replaced;
   const fn=html.match(/async function forceUpdate\(\)\{[^\n]+\}/)[0];
   const location={href:scope+'index.html',pathname:'/Ehsaiagiabgpt/index.html',hash:'#class',replace:x=>replaced=x};
-  const caches={keys:async()=>['ehsa-253','ehsa-254','hms-1.7.0'],delete:async k=>deleted.push(k)};
+  const caches={keys:async()=>['ehsa-253','ehsa-260','hms-1.7.0'],delete:async k=>deleted.push(k)};
   const navigator={serviceWorker:{getRegistrations:async()=>[scope,'https://hameed366.github.io/HameedMathStudio/'].map(s=>({scope:s,unregister:async()=>unregister.push(s)}))}};
   const ctx={location,caches,window:{caches},navigator,URL,Date};
   await vm.runInNewContext(fn+';forceUpdate()',ctx);
-  assert.deepEqual(unregister,[scope]);assert.deepEqual(deleted,['ehsa-253','ehsa-254']);assert.match(replaced,/#class$/);
+  assert.deepEqual(unregister,[scope]);assert.deepEqual(deleted,['ehsa-253','ehsa-260']);assert.match(replaced,/#class$/);
 });

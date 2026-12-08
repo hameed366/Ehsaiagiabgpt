@@ -16,3 +16,18 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test tools
+        run: |
+          pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium webkit
+      - name: Responsive browser smoke tests
+        run: python tests/design_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: design-screenshots
+          path: tests/out/
+          if-no-files-found: ignore
