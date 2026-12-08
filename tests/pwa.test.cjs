@@ -1,0 +1,45 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.resolve(__dirname, '..');
+const read = name => fs.readFileSync(path.join(root,name),'utf8');
+const html = read('index.html');
+const manifest = JSON.parse(read('manifest.webmanifest'));
+const scope = 'https://hameed366.github.io/Ehsaiagiabgpt/';
+test('root manifest and icons exist and match the HTML links', () => {
+  assert.match(html,/href="manifest\.webmanifest"/);
+  assert.match(html,/href="icons\/apple-touch-icon\.png"/);
+  assert.match(html,/href="icons\/favicon-32\.png"/);
+  assert.equal(manifest.start_url,'./');
+  assert.equal(manifest.scope,'./');
+  for(const icon of manifest.icons) assert.ok(fs.statSync(path.join(root,icon.src)).size > 0);
+  for(const name of ['icons/apple-touch-icon.png','icons/favicon-32.png']) assert.ok(fs.statSync(path.join(root,name)).size > 0);
+  assert.ok(html.includes("register('sw.js'"));
+});
+test('worker installs only existing shell files, preserves other app caches, and handles offline shell',async()=>{
+  const handlers={}, deleted=[], cached=[];
+  const cache={addAll:async files=>{for(const name of files){assert.ok(fs.existsSync(path.join(root,name)));cached.push(name);}},match:async key=>key===scope+'index.html'?'offline index':undefined};
+  const caches={open:async()=>cache,keys:async()=>['ehsa-253','ehsa-254','hms-1.7.0'],delete:async k=>deleted.push(k)};
+  const self={registration:{scope},location:new URL(scope),addEventListener:(n,f)=>handlers[n]=f,skipWaiting:async()=>{},clients:{claim:async()=>{}}};
+  vm.runInNewContext(read('sw.js'),{self,caches,URL,fetch:async()=>{throw Error('offline')},Response:{error:()=>null}});
+  let pending;handlers.install({waitUntil:p=>pending=p});await pending;
+  assert.ok(cached.includes('./index.html'));
+  handlers.activate({waitUntil:p=>pending=p});await pending;
+  assert.deepEqual(deleted,['ehsa-253']);
+  const request=(url,method='GET')=>{let p;handlers.fetch({request:{url,method},respondWith:x=>p=x});return p;};
+  assert.equal(await request(scope+'index.html?v=1'),'offline index');
+  assert.equal(request('https://hameed366.github.io/HameedMathStudio/index.html'),undefined);
+  assert.equal(request(scope+'index.html','POST'),undefined);
+});
+test('manual refresh preserves other apps registrations and caches',async()=>{
+  const unregister=[],deleted=[];let replaced;
+  const fn=html.match(/async function forceUpdate\(\)\{[^\n]+\}/)[0];
+  const location={href:scope+'index.html',pathname:'/Ehsaiagiabgpt/index.html',hash:'#class',replace:x=>replaced=x};
+  const caches={keys:async()=>['ehsa-253','ehsa-254','hms-1.7.0'],delete:async k=>deleted.push(k)};
+  const navigator={serviceWorker:{getRegistrations:async()=>[scope,'https://hameed366.github.io/HameedMathStudio/'].map(s=>({scope:s,unregister:async()=>unregister.push(s)}))}};
+  const ctx={location,caches,window:{caches},navigator,URL,Date};
+  await vm.runInNewContext(fn+';forceUpdate()',ctx);
+  assert.deepEqual(unregister,[scope]);assert.deepEqual(deleted,['ehsa-253','ehsa-254']);assert.match(replaced,/#class$/);
+});
